@@ -2,6 +2,13 @@
 
 {
   networking.nftables.enable = true;
+  networking.firewall.interfaces.k3sbr0 = {
+    allowedTCPPorts = [ 53 ]; # DNS
+    allowedUDPPorts = [
+      53
+      67
+    ]; # DNS and DHCPv4
+  };
   networking.firewall.interfaces.incusbr0 = {
     allowedTCPPorts = [
       22
