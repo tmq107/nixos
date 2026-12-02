@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "sofka";
-  version = "0.37.0";
+  version = "0.41.0";
 
   src = fetchurl {
     url = "https://github.com/nklmilojevic/sofka/releases/download/v${version}/sofka-v${version}-x86_64-unknown-linux-musl.tar.gz";
-    hash = "sha256-APwc4cMUQZf1we36VewPzlOkZ5KAYi733WO7CNzCxKM=";
+    hash = "sha256-c69vgioASPwdczCRuv0PNbBaTSkAjj9Bg69Q7IIGrl8=";
   };
 
   sourceRoot = ".";
