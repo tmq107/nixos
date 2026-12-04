@@ -16,7 +16,6 @@ in
   config = {
     users.users.${username} = {
       isNormalUser = true;
-      description = "Quan Thai";
       extraGroups = [
         "docker"
         "libvirtd"
