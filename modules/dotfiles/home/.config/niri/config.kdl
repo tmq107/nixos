@@ -1,7 +1,5 @@
 // Niri configuration with Noctalia-managed palette colors.
 
-spawn-at-startup "noctalia"
-
 prefer-no-csd
 
 layout {
@@ -126,5 +124,3 @@ binds {
 }
 
 include optional=true "outputs.kdl"
-
-include "noctalia.kdl"

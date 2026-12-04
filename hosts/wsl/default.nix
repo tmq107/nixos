@@ -1,9 +1,11 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, config, ... }:
 
 {
   imports = [
     ./vscode.nix
   ];
+
+  primaryUser.username = "quanthai";
 
   environment.systemPackages = with pkgs; [
     wsl-vpnkit
@@ -11,7 +13,7 @@
 
   wsl = {
     enable = true;
-    defaultUser = "quanthai";
+    defaultUser = config.primaryUser.username;
   };
 
   nixpkgs = {

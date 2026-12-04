@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  username = config.primaryUser.username;
+in
 {
-  users.users.quanthai = {
+  users.users.${username} = {
     packages = with pkgs; [
       # editor
       neovim
@@ -28,7 +31,7 @@
       zk
 
       # diff file changes with git local or PR
-      unstable.hunk
+      hunk
     ];
   };
 }

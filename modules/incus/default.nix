@@ -1,5 +1,8 @@
-{ ... }:
+{ config, ... }:
 
+let
+  username = config.primaryUser.username;
+in
 {
   networking.nftables.enable = true;
   networking.firewall.interfaces.k3sbr0 = {
@@ -20,7 +23,7 @@
     ];
   };
 
-  users.users.quanthai.extraGroups = [ "incus-admin" ];
+  users.users.${username}.extraGroups = [ "incus-admin" ];
 
   virtualisation.incus = {
     enable = true;

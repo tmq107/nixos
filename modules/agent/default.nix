@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  username = config.primaryUser.username;
+in
 {
-  users.users.quanthai = {
+  users.users.${username} = {
     packages = with pkgs; [
       # Agents
       llm-agents.pi

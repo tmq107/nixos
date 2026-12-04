@@ -4,9 +4,17 @@
   lib,
   ...
 }:
+let
+  username = config.primaryUser.username;
+in
 {
+  options.primaryUser.username = lib.mkOption {
+    type = lib.types.str;
+    description = "Local account username for this host.";
+  };
+
   config = {
-    users.users.quanthai = {
+    users.users.${username} = {
       isNormalUser = true;
       description = "Quan Thai";
       extraGroups = [
@@ -23,7 +31,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      users.quanthai = {
+      users.${username} = {
         home = {
           stateVersion = "26.05";
           sessionVariables = {

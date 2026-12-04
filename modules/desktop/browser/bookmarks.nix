@@ -48,32 +48,6 @@
   }
 
   {
-    name = "Learning";
-    bookmarks = [
-      {
-        name = "Repos";
-        url = "https://github.com/tmq107?tab=repositories";
-      }
-      {
-        name = "Projects";
-        url = "https://github.com/users/tmq107/projects";
-      }
-      {
-        name = "Khuedoan";
-        url = "https://github.com/khuedoan";
-      }
-      {
-        name = "Rust Vi";
-        url = "https://rust-tieng-viet.github.io/";
-      }
-      {
-        name = "Go Zalopay";
-        url = "https://zalopay-oss.github.io/go-advanced/";
-      }
-    ];
-  }
-
-  {
     name = "Personal";
     bookmarks = [
       {

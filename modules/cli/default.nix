@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  username = config.primaryUser.username;
+in
 {
-  users.users.quanthai = {
+  users.users.${username} = {
     packages = with pkgs; [
       # cat alternative
       bat
@@ -28,7 +31,7 @@
       go-task
 
       # password manager
-      unstable.gopass
+      gopass
 
       # zsh support
       zsh-completions
@@ -43,7 +46,7 @@
       fx
 
       # docker support tool
-      unstable.docker-compose
+      docker-compose
       dive
 
       # file explorer
@@ -53,7 +56,7 @@
       ffsend
 
       # systemctl tui
-      unstable.systemctl-tui
+      systemctl-tui
 
       # ssh private tool
       tailscale

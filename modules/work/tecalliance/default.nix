@@ -1,8 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
-  dotfilesDir = builtins.getEnv "DOTFILES_DIR";
-  repoRoot = if dotfilesDir != "" then dotfilesDir else "/home/quanthai/personal/nixos";
+  username = config.primaryUser.username;
 
   azureDevopsMcp = pkgs.writeShellScriptBin "azure-devops-mcp" ''
     export LD_LIBRARY_PATH="${
@@ -17,7 +16,7 @@ let
   '';
 in
 {
-  users.users.quanthai = {
+  users.users.${username} = {
     packages = with pkgs; [
       (azure-cli.withExtensions [
         azure-cli-extensions.azure-devops
@@ -28,28 +27,7 @@ in
       libsecret
       glib
       pre-commit
-      unstable.kiro-cli
+      kiro-cli
     ];
   };
-
-  home-manager.users.quanthai =
-    { config, ... }:
-    {
-      home.file = {
-        ".local/bin/tec_alarm" = {
-          force = true;
-          source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/work/tecalliance/scripts/tec_alarm";
-        };
-
-        ".local/bin/tec_deploy" = {
-          force = true;
-          source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/work/tecalliance/scripts/tec_deploy";
-        };
-
-        ".local/bin/tec_snapshot" = {
-          force = true;
-          source = config.lib.file.mkOutOfStoreSymlink "${repoRoot}/modules/work/tecalliance/scripts/tec_snapshot";
-        };
-      };
-    };
 }

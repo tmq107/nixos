@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  primaryUser.username = "quanthai";
+
   nixpkgs = {
     hostPlatform = "x86_64-linux";
     config = {
@@ -16,7 +18,7 @@
     tailscale.enable = true;
   };
 
-  home-manager.users.quanthai.xdg.configFile."niri/outputs.kdl".text = ''
+  home-manager.users.${config.primaryUser.username}.xdg.configFile."niri/outputs.kdl".text = ''
     output "HDMI-A-1" {
       position x=0 y=0
     }

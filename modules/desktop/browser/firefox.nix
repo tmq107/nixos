@@ -1,6 +1,9 @@
-{ ... }:
+{ config, ... }:
+let
+  username = config.primaryUser.username;
+in
 {
-  home-manager.users.quanthai.imports = [
+  home-manager.users.${username}.imports = [
     ./firefox-hm.nix
   ];
 

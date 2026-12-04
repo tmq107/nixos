@@ -1,7 +1,8 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
-  username = "quanthai";
+  username = config.primaryUser.username;
+  home = config.users.users.${username}.home;
   sourceRoot = ./home;
 
   discoveredFiles = map (path: lib.removePrefix "./" (lib.path.removePrefix sourceRoot path)) (
@@ -15,7 +16,7 @@ in
 
     let
       dotfilesDir = builtins.getEnv "DOTFILES_DIR";
-      repoRoot = if dotfilesDir != "" then dotfilesDir else "/home/quanthai/personal/nixos";
+      repoRoot = if dotfilesDir != "" then dotfilesDir else "${home}/personal/nixos";
 
       relativeFiles = discoveredFiles;
     in

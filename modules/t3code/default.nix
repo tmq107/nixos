@@ -1,7 +1,9 @@
 { config, pkgs, ... }:
 
 let
-  gopass = "${pkgs.unstable.gopass}/bin/gopass";
+  username = config.primaryUser.username;
+  home = config.users.users.${username}.home;
+  gopass = "${pkgs.gopass}/bin/gopass";
   startT3 = pkgs.writeShellScript "t3code-start" ''
     set -euo pipefail
     set +x
@@ -68,19 +70,19 @@ in
     path = [
       "/run/wrappers"
       "/run/current-system/sw"
-      "/etc/profiles/per-user/quanthai"
-      "/home/quanthai/.local"
+      "/etc/profiles/per-user/${username}"
+      "${home}/.local"
     ];
     environment = {
-      HOME = "/home/quanthai";
-      XDG_CONFIG_HOME = "/home/quanthai/.config";
+      HOME = home;
+      XDG_CONFIG_HOME = "${home}/.config";
       XDG_RUNTIME_DIR = "/run/t3code";
-      PI_CODING_AGENT_DIR = "/home/quanthai/personal/pi-agent/agent";
+      PI_CODING_AGENT_DIR = "${home}/personal/pi-agent/agent";
       T3CODE_TELEMETRY_ENABLED = "false";
     };
     serviceConfig = {
-      User = "quanthai";
-      WorkingDirectory = "/home/quanthai";
+      User = username;
+      WorkingDirectory = home;
       RuntimeDirectory = "t3code";
       RuntimeDirectoryMode = "0700";
       LoadCredential = [ "gopass-pin:/var/lib/gopass-unlock/pin" ];

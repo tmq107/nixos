@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  primaryUser.username = "quanthai";
+
   services.openssh.enable = true;
 
   boot.loader.grub = {
