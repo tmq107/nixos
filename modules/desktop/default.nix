@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  username = config.primaryUser.username;
+in
 {
   imports = [
     ./browser/firefox.nix
@@ -16,6 +19,8 @@
   virtualisation = {
     libvirtd.enable = true;
   };
+
+  home-manager.users.${username}.services.easyeffects.enable = true;
 
   # Desktop permission/security helpers
   security = {

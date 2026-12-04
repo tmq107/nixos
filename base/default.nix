@@ -33,11 +33,7 @@ in
       users.${username} = {
         home = {
           stateVersion = "26.05";
-          sessionVariables = {
-            XDG_RUNTIME_DIR = "/run/user/1000";
-          };
         };
-        services.easyeffects.enable = true;
       };
     };
 

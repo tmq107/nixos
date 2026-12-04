@@ -32,7 +32,7 @@
     description = "Daily poweroff at 7PM UTC+7";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "/run/current-system/sw/bin/systemctl poweroff";
+      ExecStart = "${pkgs.systemd}/bin/systemctl poweroff";
     };
   };
 

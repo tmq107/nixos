@@ -14,6 +14,7 @@
       "cloudflare-warp.service"
       "network-online.target"
     ];
+    wants = [ "network-online.target" ];
     requires = [ "cloudflare-warp.service" ];
 
     serviceConfig = {

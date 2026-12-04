@@ -21,9 +21,6 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware/master";
-    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,14 +35,13 @@
 
   outputs =
     {
-      self,
       nixpkgs,
       nixpkgs-unstable,
       disko,
-      nixos-hardware,
       home-manager,
       nixos-wsl,
       llm-agents,
+      ...
     }:
     let
       systemModules = [
