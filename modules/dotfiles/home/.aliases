@@ -32,13 +32,6 @@ alias pi-sandbox='PI_NONO_ACTIVE=1 exec -a pi nono run --profile "${HOME}/person
 # neovim
 alias vi='nvim'
 
-# tor container
-alias tor='docker run -d --name tor-proxy --restart unless-stopped -p 9050:9050 -p 8118:8118 -v tor_data:/var/lib/tor -e CHECK="true" docker.io/dockurr/tor'
-alias torstop='docker rm -f tor-proxy'
-
-# Kiro
-alias kiro='kiro-cli login --identity-provider https://ta-sso.awsapps.com/start --region eu-central-1'
-
 # granted
 alias assume=". assume"
 
