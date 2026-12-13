@@ -20,13 +20,9 @@ let
     unset pin GOPASS_AGE_PASSWORD
 
     # Separate assignments from exports so failed reads stop startup.
-    CLOUDFLARE_API_TOKEN="$(${gopass} show -o personal/cloudflare/token)"
     GMAIL_OAUTH_CLIENT_ID="$(${gopass} show -o personal/gmail/oauth_id)"
     GMAIL_OAUTH_CLIENT_SECRET="$(${gopass} show -o personal/gmail/oauth_secret)"
-    MODELAPI_API_KEY="$(${gopass} show -o personal/model/api_key)"
-    MODELAPI_USAGE_API_KEY="$(${gopass} show -o personal/model/usage_key)"
-    export CLOUDFLARE_API_TOKEN GMAIL_OAUTH_CLIENT_ID GMAIL_OAUTH_CLIENT_SECRET
-    export MODELAPI_API_KEY MODELAPI_USAGE_API_KEY
+    export GMAIL_OAUTH_CLIENT_ID GMAIL_OAUTH_CLIENT_SECRET
 
     exec ${t3code}/bin/t3 serve --host 127.0.0.1 --port 3773
   '';
