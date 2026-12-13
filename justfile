@@ -4,13 +4,9 @@ set dotenv-load := false
 default:
     just --list
 
-# Build a host configuration without activating it; runs preflight checks
-build host:
-    ./scripts/build.py build {{host}}
-
 # Build and activate a host configuration; prompts before switching
-switch host:
-    ./scripts/build.py switch {{host}}
+build host:
+    ./scripts/build.py {{host}}
 
 # Destroy, format, and mount host disks using Disko
 disko host:
@@ -37,14 +33,6 @@ check:
 update:
     nix flake update
     python3 scripts/update-sofka.py
-
-# Refresh Sofka package version and hash
-update-sofka:
-    python3 scripts/update-sofka.py
-
-# Update one named flake input
-update-input input:
-    nix flake update {{input}}
 
 # Delete old Nix generations immediately
 clean:

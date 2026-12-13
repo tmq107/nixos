@@ -38,17 +38,15 @@ def main() -> None:
 
     if shutil.which("nh") is None:
         raise SystemExit("Error: nh not found")
-    if len(sys.argv) != 3 or sys.argv[1] not in {"build", "switch"}:
-        raise SystemExit("Usage: scripts/build.py <build|switch> <host>")
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: scripts/build.py <host>")
 
-    action, host = sys.argv[1:]
+    host = sys.argv[1]
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.environ["DOTFILES_DIR"] = repo_root
     os.environ["NH_PRESERVE_ENV"] = "1"
 
-    command = ["nh", "os", action]
-    if action == "switch":
-        command.append("--ask")
+    command = ["nh", "os", "switch", "--ask"]
     command.extend([
         repo_root,
         "-H",
