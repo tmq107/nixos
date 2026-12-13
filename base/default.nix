@@ -32,7 +32,7 @@ in
       useUserPackages = true;
       users.${username} = {
         home = {
-          stateVersion = "26.05";
+          stateVersion = "26.11";
         };
       };
     };
@@ -58,6 +58,11 @@ in
 
     i18n = {
       defaultLocale = "en_US.UTF-8";
+    };
+
+    programs.nh = {
+      enable = true;
+      flake = "/home/quanthai/personal/nixos";
     };
 
     nix = {
@@ -94,6 +99,7 @@ in
         python3
         gcc
         gnumake
+        just
       ];
     };
 
@@ -130,7 +136,7 @@ in
       };
     };
 
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
 
   };
 }

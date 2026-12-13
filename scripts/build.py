@@ -12,11 +12,11 @@ REQUIRED_FILES = [
 ]
 
 DEFAULT_NIX_ARGS = [
+    "--",
+    "--impure",
     "--option",
     "http-connections",
     "50",
-    "switch",
-    "--impure",
 ]
 
 
@@ -36,19 +36,25 @@ def check_required_files() -> None:
 def main() -> None:
     check_required_files()
 
-    if shutil.which("nixos-rebuild") is None:
-        raise SystemExit("Error: nixos-rebuild not found")
+    if shutil.which("nh") is None:
+        raise SystemExit("Error: nh not found")
+    if len(sys.argv) != 3 or sys.argv[1] not in {"build", "switch"}:
+        raise SystemExit("Usage: scripts/build.py <build|switch> <host>")
 
+    action, host = sys.argv[1:]
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.environ["DOTFILES_DIR"] = repo_root
+    os.environ["NH_PRESERVE_ENV"] = "1"
 
-    command = [
-        "sudo",
-        "--preserve-env=DOTFILES_DIR",
-        "nixos-rebuild",
+    command = ["nh", "os", action]
+    if action == "switch":
+        command.append("--ask")
+    command.extend([
+        repo_root,
+        "-H",
+        host,
         *DEFAULT_NIX_ARGS,
-        *sys.argv[1:],
-    ]
+    ])
 
     os.execvpe(command[0], command, os.environ)
 

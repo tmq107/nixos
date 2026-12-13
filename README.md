@@ -25,26 +25,27 @@ NixOS flake configuration for WSL, laptop, and local cluster machines.
 │   ├── ....
 ├── notes/                    # Personal notes
 ├── scripts/                  # Helper scripts
-│   └── build.py              # Rebuild wrapper and preflight checks
-├── Makefile                 # Common commands
-└── flake.lock               # Locked flake inputs
+│   └── build.py              # nh rebuild wrapper and preflight checks
+├── justfile                  # Common commands
+└── flake.lock                # Locked flake inputs
 ```
 
 ## Build and install
 
-Install required tools:
+The configuration installs `nh` and `just`. To bootstrap tools on a fresh system:
 
 ```bash
-nix-shell -p git gnumake neovim disko python3
+nix-shell -p git just gnumake neovim disko python3
 ```
 
-Build and activate a host:
+Build a host configuration without activating it, or switch to it with confirmation:
 
 ```bash
-make build host=wsl
+just build wsl
+just switch wsl
 ```
 
-The build wrapper checks these files before rebuilding:
+The wrapper checks these files, passes `DOTFILES_DIR` for impure flake evaluation, and invokes `nh os build` or `nh os switch` (`switch` prompts before activation):
 
 ```text
 ~/.config/sops/age/keys.txt
@@ -55,36 +56,38 @@ The build wrapper checks these files before rebuilding:
 Fresh `t90plus` installation:
 
 ```bash
-make disko host=t90plus-install
-make install host=t90plus-install
-make build host=t90plus
+just disko t90plus-install
+just install t90plus-install
+just switch t90plus
 ```
 
 Update all flake inputs:
 
 ```bash
-make update
+just update
 ```
 
 Update one flake input:
 
 ```bash
-make update-input input=nixpkgs
+just update-input nixpkgs
 ```
 
 Format Nix files:
 
 ```bash
-make fmt
+just fmt
 ```
 
 Clean old Nix generations:
 
 ```bash
-make clean
+just clean
 ```
 
-Running `make` executes the default `fmt` target.
+Running `just` lists available recipes.
+
+NixOS also runs automatic garbage collection weekly, deleting generations older than seven days. The `just clean` recipe performs an immediate `nix-collect-garbage --delete-old` cleanup.
 
 ## Dotfiles
 
@@ -94,10 +97,11 @@ User dotfiles live under:
 modules/dotfiles/home/
 ```
 
-Home Manager creates out-of-store symlinks into this directory. Add files there, then rebuild:
+Home Manager creates out-of-store symlinks into this directory. Add files there, then build and switch:
 
 ```bash
-make build host=wsl
+just build wsl
+just switch wsl
 ```
 
 Keep private keys and other secrets outside the repository. The SOPS age key and SSH keys are checked by `scripts/build.py`, but are not copied into the NixOS configuration.
