@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  cacheSettings,
   ...
 }:
 let
@@ -66,7 +67,7 @@ in
     };
 
     nix = {
-      settings = {
+      settings = cacheSettings // {
         experimental-features = [
           "nix-command"
           "flakes"

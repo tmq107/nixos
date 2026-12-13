@@ -1,7 +1,5 @@
-{
-  description = "NixOS";
-
-  nixConfig = {
+let
+  cacheSettings = {
     extra-substituters = [
       "https://cache.numtide.com"
     ];
@@ -9,6 +7,11 @@
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
+in
+{
+  description = "NixOS";
+
+  nixConfig = cacheSettings;
 
   inputs = {
     nixpkgs = {
@@ -71,6 +74,7 @@
     {
       nixosConfigurations = {
         wsl = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit cacheSettings; };
           modules = baseModules ++ [
             nixos-wsl.nixosModules.default
             ./hosts/wsl
@@ -84,6 +88,7 @@
           ];
         };
         hp15a = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit cacheSettings; };
           modules = baseModules ++ [
             ./hosts/hp15a/hardware-configuration.nix
             ./hosts/hp15a
@@ -92,6 +97,7 @@
           ];
         };
         t90plus = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit cacheSettings; };
           modules = baseModules ++ [
             ./hosts/t90plus
             ./modules/disk
@@ -104,6 +110,7 @@
         };
 
         t90plus-install = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit cacheSettings; };
           modules = systemModules ++ [
             ./hosts/t90plus
             ./modules/disk
