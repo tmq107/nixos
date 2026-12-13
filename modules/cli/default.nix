@@ -27,9 +27,6 @@ in
       zoxide
       fastfetch
 
-      # automation taskfile
-      go-task
-
       # password manager
       gopass
 

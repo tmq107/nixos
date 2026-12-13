@@ -51,16 +51,9 @@ source $HOME/.funrc
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Force normal path completion for go-task
-_task() {
-  _files "$@"
-}
-
 # SSH Agent
 if [ -z "$SSH_AUTH_SOCK" ]; then
     eval "$(ssh-agent -s)" > /dev/null 2>&1
 fi
-
-compdef _task task
 
 eval "$(direnv hook zsh)"
