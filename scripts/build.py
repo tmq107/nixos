@@ -14,9 +14,7 @@ REQUIRED_FILES = [
 DEFAULT_NIX_ARGS = [
     "--",
     "--impure",
-    "--option",
-    "http-connections",
-    "50",
+    "--accept-flake-config",
 ]
 
 

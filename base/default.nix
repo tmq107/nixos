@@ -71,6 +71,7 @@ in
           "nix-command"
           "flakes"
         ];
+        http-connections = 50;
       };
       optimise.automatic = true;
       gc = {
