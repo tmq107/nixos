@@ -3,6 +3,7 @@
 let
   username = config.primaryUser.username;
   home = config.users.users.${username}.home;
+  t3code = pkgs.llm-agents.t3code.override { providerPackages = [ ]; };
   gopass = "${pkgs.gopass}/bin/gopass";
   startT3 = pkgs.writeShellScript "t3code-start" ''
     set -euo pipefail
@@ -27,11 +28,11 @@ let
     export CLOUDFLARE_API_TOKEN GMAIL_OAUTH_CLIENT_ID GMAIL_OAUTH_CLIENT_SECRET
     export MODELAPI_API_KEY MODELAPI_USAGE_API_KEY
 
-    exec ${pkgs.llm-agents.t3code}/bin/t3 serve --host 127.0.0.1 --port 3773
+    exec ${t3code}/bin/t3 serve --host 127.0.0.1 --port 3773
   '';
 in
 {
-  environment.systemPackages = [ pkgs.llm-agents.t3code ];
+  environment.systemPackages = [ t3code ];
 
   services.nginx = {
     enable = true;
