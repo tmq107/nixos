@@ -75,7 +75,7 @@ rec {
           modules = baseModules ++ [
             nixos-wsl.nixosModules.default
             ./hosts/wsl
-            ./modules/work/tecalliance
+            ./modules/work/tecall
             ./modules/work/playground
             ./modules/cloud
             ./modules/dev
