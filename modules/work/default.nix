@@ -28,7 +28,6 @@ in
       glib
       pre-commit
       kiro-cli
-      gitleaks
     ];
   };
 }
