@@ -91,6 +91,8 @@ rec {
             ./hosts/hp15a
             ./modules/desktop
             ./modules/games
+            ./modules/dev
+            ./modules/agent
           ];
         };
         t90plus = nixpkgs.lib.nixosSystem {
