@@ -29,6 +29,7 @@ in
 
       # password manager
       gopass
+      git-credential-gopass
 
       # zsh support
       zsh-completions

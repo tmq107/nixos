@@ -3,6 +3,10 @@
 	email = minhquan010710@gmail.com
 [credential]
     helper = cache --timeout=259200
+[credential "https://git.mquanthai.com"]
+    username = tmq107
+    helper =
+    helper = gopass --store=personal
 [init]
 	defaultBranch = master
 [diff]
