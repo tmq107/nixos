@@ -53,6 +53,10 @@
 
   networking = {
     hostName = "t90plus";
+    networkmanager.insertNameservers = [
+      "1.1.1.1"
+      "8.8.8.8"
+    ];
     firewall = {
       enable = true;
 
