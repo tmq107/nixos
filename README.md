@@ -101,7 +101,6 @@ Home Manager creates out-of-store symlinks into this directory. Add files there,
 
 ```bash
 just build wsl
-just switch wsl
 ```
 
 Keep private keys and other secrets outside the repository. The SOPS age key and SSH keys are checked by `scripts/build.py`, but are not copied into the NixOS configuration.
