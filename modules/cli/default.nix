@@ -14,6 +14,7 @@ in
       lsof
       duf
       witr
+      inetutils
 
       # find file or grep
       fzf
